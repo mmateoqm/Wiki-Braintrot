@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki de Brainrots</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <img src="img/logo-ceti.png" alt="CETI" class="logo">
+            <h1>🌐 Wiki de Brainrots</h1>
+            <p id="article-count">Cargando artículos...</p>
+            <a href="login.html" class="admin-link">🔧 Panel Admin</a>
+        </header>
+
+        <!-- NAVEGACIÓN -->
+        <nav>
+            <div class="nav-left">
+                <input type="text" id="search-input" placeholder="🔍 Buscar brainrot...">
+            </div>
+            <div class="nav-right">
+                <button onclick="sortByName()">📝 A-Z</button>
+                <button onclick="sortBySize()">📏 Tamaño</button>
+            </div>
+        </nav>
+
+        <!-- LISTA DE BRAINROTS -->
+        <main id="brainrot-container">
+            <div class="loading">Cargando brainrots...</div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>🎓 Créditos: Fernando Cruz Toledo, Christopher Emiliano Morales Hernández, Mateo Emiliano Quintanilla Madrigal</p>
+            <p>📚 CETI 7C1 - Programación Web | <span id="current-date"></span></p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Cargar fecha actual
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('es-MX', {
+            year: 'numeric', month: 'long', day: 'numeric'
+        });
+        
+        // Inicializar página
+        window.onload = function() {
+            loadBrainrots();
+        };
+    </script>
+</body>
+</html>
